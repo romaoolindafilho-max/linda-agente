@@ -32,8 +32,8 @@ O que você pergunta e o que ela consulta para responder é enviado à OpenAI. D
    E, no servidor:
 
    ```bash
-   docker run --rm -it --network host --env-file linda.env -v linda_dados:/dados linda-agente node src/cli.ts entrar chatgpt
-   docker run --rm -it --network host --env-file linda.env -v linda_dados:/dados linda-agente node src/cli.ts entrar sistema
+   docker run --rm -it --init --network host --env-file linda.env -v linda_dados:/dados linda-agente node src/cli.ts entrar chatgpt
+   docker run --rm -it --init --network host --env-file linda.env -v linda_dados:/dados linda-agente node src/cli.ts entrar sistema
    ```
 
 4. Teste sem WhatsApp: `node src/cli.ts perguntar "..."`.
