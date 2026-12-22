@@ -1,7 +1,7 @@
 FROM node:24-alpine
 WORKDIR /app
-COPY package.json ./
-COPY src ./src
+COPY --chown=node:node package.json ./
+COPY --chown=node:node src ./src
 RUN mkdir /dados && chown node:node /dados
 ENV NODE_ENV=production LINDA_DADOS=/dados
 USER node
