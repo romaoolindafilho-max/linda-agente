@@ -1,0 +1,10 @@
+node_modules/
+.env
+*.env
+!exemplos/*.env
+dados/
+privado/
+*.log
+.DS_Store
+.git
+test

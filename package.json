@@ -1,0 +1,16 @@
+{
+  "name": "linda-agente",
+  "version": "0.1.0",
+  "description": "Assistente pessoal de WhatsApp que consulta um sistema por MCP, usando o plano do ChatGPT de quem o instala.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/cli.ts servir",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}

@@ -1,0 +1,20 @@
+services:
+  linda:
+    build: .
+    image: linda-agente
+    restart: unless-stopped
+    env_file: /caminho/linda.env
+    volumes:
+      - dados:/dados
+      - /caminho/config:/config:ro
+    networks: [whatsapp]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    logging: { options: { max-size: 5m, max-file: "3" } }
+volumes:
+  dados:
+networks:
+  # Rede do Docker em que a Evolution API já está. Nenhuma porta é aberta para fora.
+  whatsapp: { external: true, name: evolution }
